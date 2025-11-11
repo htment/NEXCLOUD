@@ -61,3 +61,14 @@
 [11-Nov-2025 16:07:30] WARNING: [pool www] server reached pm.max_children setting (5), consider raising it
 [11-Nov-2025 16:12:28] WARNING: [pool www] server reached pm.max_children setting (5), consider raising it
 [11-Nov-2025 16:13:12] WARNING: [pool www] server reached pm.max_children setting (5), consider raising it
+[11-Nov-2025 19:58:49] WARNING: [pool www] server reached pm.max_children setting (5), consider raising it
+[11-Nov-2025 20:00:55] WARNING: [pool www] server reached pm.max_children setting (5), consider raising it
+[11-Nov-2025 20:01:02] WARNING: [pool www] server reached pm.max_children setting (5), consider raising it
+[11-Nov-2025 20:01:36] WARNING: [pool www] server reached pm.max_children setting (5), consider raising it
+[11-Nov-2025 20:02:21] WARNING: [pool www] server reached pm.max_children setting (5), consider raising it
+[11-Nov-2025 20:02:27] WARNING: [pool www] server reached pm.max_children setting (5), consider raising it
+[11-Nov-2025 20:02:35] WARNING: [pool www] server reached pm.max_children setting (5), consider raising it
+[11-Nov-2025 20:04:52] WARNING: [pool www] server reached pm.max_children setting (5), consider raising it
+[11-Nov-2025 20:06:31] WARNING: [pool www] server reached pm.max_children setting (5), consider raising it
+[11-Nov-2025 20:07:14] WARNING: [pool www] server reached pm.max_children setting (5), consider raising it
+[11-Nov-2025 20:07:48] WARNING: [pool www] server reached pm.max_children setting (5), consider raising it
