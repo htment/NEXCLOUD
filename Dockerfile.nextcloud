@@ -1,0 +1,26 @@
+FROM lscr.io/linuxserver/nextcloud:latest
+
+# Устанавливаем netcat и curl для проверки доступности сервисов
+RUN apk add --no-cache netcat-openbsd curl
+
+# Копируем оптимизированную конфигурацию PHP
+COPY php-optimization.ini /usr/local/etc/php/conf.d/php-optimization.ini
+
+# Копируем скрипт инициализации в custom-cont-init.d
+COPY entrypoint.sh /custom-cont-init.d/99-nextcloud-setup
+RUN chmod +x /custom-cont-init.d/99-nextcloud-setup
+
+# Копируем post-install скрипт
+COPY post-install-script.sh /config/post-install-script.sh
+RUN chmod +x /config/post-install-script.sh
+
+# Создаем post-install-setup.sh сразу
+RUN cp /config/post-install-script.sh /config/post-install-setup.sh && chmod +x /config/post-install-setup.sh
+
+# Копируем cron задачи
+COPY cron-tasks.sh /cron-tasks.sh
+RUN chmod +x /cron-tasks.sh && \
+    cat /cron-tasks.sh >> /etc/crontabs/abc
+
+# Создаем директорию для логов cron
+RUN mkdir -p /config/log

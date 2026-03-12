@@ -1,0 +1,76 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: nextcloud-postgres
+    environment:
+      POSTGRES_DB: nextcloud
+      POSTGRES_USER: nextcloud
+      POSTGRES_PASSWORD: nextcloud
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nextcloud"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: nextcloud-redis
+    command: redis-server --maxmemory 512mb --maxmemory-policy allkeys-lru --save ""
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis-cache:
+    image: redis:7-alpine
+    container_name: nextcloud-redis-cache
+    command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru --save ""
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  nextcloud:
+    build:
+      context: .
+      dockerfile: Dockerfile.nextcloud
+    container_name: nextcloud
+    ports:
+      - "8080:80"
+    environment:
+      PUID: 1000
+      PGID: 1000
+      TZ: Europe/Moscow
+      POSTGRES_HOST: postgres:5432
+      POSTGRES_DB: nextcloud
+      POSTGRES_USER: nextcloud
+      POSTGRES_PASSWORD: nextcloud
+      REDIS_HOST: redis
+      PHP_MEMORY_LIMIT: 1G
+      PHP_UPLOAD_LIMIT: 16G
+      TRUSTED_DOMAINS: "192.168.31.44"
+    volumes:
+      - nextcloud_data:/data
+      - nextcloud_config:/config
+      - ./config.php:/config/www/nextcloud/config/config.php
+      - ./php-optimization.ini:/usr/local/etc/php/conf.d/php-optimization.ini:ro
+      - /mnt:/mnt:shared
+      - ./99-nextcloud-setup.sh:/custom-cont-init.d/99-nextcloud-setup.sh:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  nextcloud_data:
+  nextcloud_config:
