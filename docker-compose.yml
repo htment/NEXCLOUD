@@ -6,6 +6,7 @@ services:
       POSTGRES_DB: nextcloud
       POSTGRES_USER: nextcloud
       POSTGRES_PASSWORD: nextcloud
+      POSTGRES_HOST_AUTH_METHOD: trust
     volumes:
       - postgres_data:/var/lib/postgresql/data
     restart: unless-stopped
@@ -57,9 +58,10 @@ services:
       PHP_UPLOAD_LIMIT: 16G
       TRUSTED_DOMAINS: "192.168.31.44"
     volumes:
+      - .:/setup:ro
       - nextcloud_data:/data
       - nextcloud_config:/config
-      - ./config.php:/config/www/nextcloud/config/config.php
+#      - ./config.php:/config/www/nextcloud/config/config.php
       - ./php-optimization.ini:/usr/local/etc/php/conf.d/php-optimization.ini:ro
       - /mnt:/mnt:shared
       - ./99-nextcloud-setup.sh:/custom-cont-init.d/99-nextcloud-setup.sh:ro

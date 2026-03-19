@@ -76,6 +76,23 @@ for i in 1 2 3 4 5 6 7 8 9 10; do
             fi
 
             echo "=== Post-installation configuration completed! ==="
+            # === СОЗДАНИЕ ПОЛЬЗОВАТЕЛЯ И ОТКЛЮЧЕНИЕ ПАРОЛЕЙ ===
+            echo "Настройка пользователя art и политик паролей..."
+            
+            # Отключаем приложение password_policy
+            php $OCC app:disable password_policy --no-interaction 2>/dev/null || true
+            
+            # Создаем пользователя art (если не существует)
+            if ! php $OCC user:list | grep -q "art"; then
+                export OC_PASS=123
+                php $OCC user:add art --password-from-env
+                echo "✓ Пользователь art создан"
+            else
+                echo "✓ Пользователь art уже существует"
+            fi
+            # ==================================================
+
+
             exit 0
         fi
     fi
